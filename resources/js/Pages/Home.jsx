@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { useState, useEffect, useRef } from 'react';
 import { useCart } from '@/Contexts/CartContext';
 import CartSidebar from '@/Components/CartSidebar';
+import AutoZoomSection from '@/Components/AutoZoomSection';
 
 export default function Home({ auth }) {
     // Use images from public/storage/caftans with relative path format
@@ -365,6 +366,9 @@ export default function Home({ auth }) {
                     </button>
                 </div>
             </section>
+
+            {/* Auto-Zoom Interactive Section */}
+            <AutoZoomSection caftanImages={caftanImages} />
 
             {/* Collection Showcase - Elegant Grid */}
             <section className="relative py-24 bg-white">
