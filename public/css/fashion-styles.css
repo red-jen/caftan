@@ -1,0 +1,118 @@
+/* Fashion Show Styling */
+.fashion-banner {
+    animation: slideshow 30s infinite;
+    display: flex;
+    width: 300%;
+}
+
+.fashion-slide {
+    flex: 0 0 33.333%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.fashion-slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, rgba(184, 135, 70, 0.2), rgba(0, 0, 0, 0));
+    z-index: 1;
+}
+
+/* Initial background images - will be replaced by JavaScript */
+.fashion-slide:nth-child(1) {
+    background-image: url('/images/fashion/slide1.jpg');
+}
+
+.fashion-slide:nth-child(2) {
+    background-image: url('/images/fashion/slide2.jpg');
+}
+
+.fashion-slide:nth-child(3) {
+    background-image: url('/images/fashion/slide3.jpg');
+}
+
+@keyframes slideshow {
+    0%, 28% {
+        transform: translateX(0);
+    }
+    33%, 61% {
+        transform: translateX(-33.333%);
+    }
+    66%, 94% {
+        transform: translateX(-66.666%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Fashion-inspired form styling */
+.fashion-input {
+    border-color: #d1b48c !important;
+    background-color: rgba(255, 250, 240, 0.8) !important;
+    transition: all 0.3s ease;
+}
+
+.fashion-input:focus {
+    border-color: #b88746 !important;
+    box-shadow: 0 0 0 2px rgba(184, 135, 70, 0.2) !important;
+}
+
+.fashion-card {
+    background: linear-gradient(to bottom right, #fffaf0, #fff);
+    border: 1px solid #e8d9b5;
+    box-shadow: 0 10px 25px -5px rgba(184, 135, 70, 0.1) !important;
+}
+
+.fashion-button {
+    background: linear-gradient(to right, #b88746, #d6ad60) !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(184, 135, 70, 0.3) !important;
+}
+
+.fashion-button:hover {
+    background: linear-gradient(to right, #a0722e, #c9a455) !important;
+    box-shadow: 0 6px 16px rgba(184, 135, 70, 0.4) !important;
+    transform: translateY(-1px);
+}
+
+.fashion-badge {
+    border: 1px solid rgba(184, 135, 70, 0.3);
+    background-color: rgba(255, 250, 240, 0.8) !important;
+    color: #8d6429 !important;
+}
+
+.fashion-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #d1b48c, transparent);
+    margin: 1.5rem 0;
+}
+
+/* Product card styling */
+.fashion-product-card {
+    border-color: rgba(209, 180, 140, 0.3);
+    transition: all 0.3s ease;
+}
+
+.fashion-product-card:hover {
+    border-color: rgba(184, 135, 70, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.fashion-title {
+    font-family: 'Playfair Display', serif;
+    color: #8d6429;
+}
+
+.fashion-note {
+    background-color: rgba(255, 248, 230, 0.7);
+    border-left: 3px solid #d6ad60;
+}

@@ -1,0 +1,36 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="royalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d9732f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="zelligePattern" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="15" height="15" fill="#d9732f" opacity="0.1"/>
+      <rect x="15" y="15" width="15" height="15" fill="#d9732f" opacity="0.1"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#royalGradient)"/>
+  
+  <!-- Zellige Pattern Overlay -->
+  <rect width="800" height="600" fill="url(#zelligePattern)" opacity="0.3"/>
+  
+  <!-- Traditional Moroccan Architecture Silhouette -->
+  <path d="M100,200 L100,500 L700,500 L700,200 Q700,150 650,150 L150,150 Q100,150 100,200 Z" fill="#ffffff" opacity="0.8"/>
+  
+  <!-- Arches -->
+  <path d="M200,200 Q250,150 300,200 L300,400 Q250,450 200,400 Z" fill="#ea9a52" opacity="0.6"/>
+  <path d="M400,200 Q450,150 500,200 L500,400 Q450,450 400,400 Z" fill="#ea9a52" opacity="0.6"/>
+  <path d="M600,200 Q650,150 700,200 L700,400 Q650,450 600,400 Z" fill="#ea9a52" opacity="0.6"/>
+  
+  <!-- Decorative Elements -->
+  <circle cx="200" cy="100" r="20" fill="#ffc82c" opacity="0.7"/>
+  <circle cx="600" cy="120" r="25" fill="#ef4444" opacity="0.6"/>
+  <circle cx="400" cy="80" r="15" fill="#10b981" opacity="0.8"/>
+  
+  <!-- Text -->
+  <text x="400" y="300" text-anchor="middle" font-family="serif" font-size="48" font-weight="bold" fill="white" opacity="0.9">فن تقليدي</text>
+  <text x="400" y="350" text-anchor="middle" font-family="serif" font-size="24" fill="white" opacity="0.8">Traditional Art</text>
+</svg>

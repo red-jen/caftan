@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Cart Setup</title>
+</head>
+<body>
+    <h1>Test Cart Setup</h1>
+    <button onclick="setupTestCart()">Add Test Items to Cart</button>
+    <button onclick="goToOrderPage()">Go to Order Page</button>
+    <button onclick="viewCart()">View Current Cart</button>
+    <div id="cartDisplay"></div>
+
+    <script>
+        function setupTestCart() {
+            const testCartItems = {
+                items: [
+                    {
+                        id: 1,
+                        name: "Royal Emerald Caftan",
+                        price: 899.00,
+                        rental_price: 89.00,
+                        main_image: null,
+                        size: "M",
+                        color: "Emerald Green",
+                        quantity: 1,
+                        type: "buy",
+                        rentalDays: 1,
+                        is_rental: false,
+                        totalPrice: 899.00,
+                        cartId: Date.now()
+                    },
+                    {
+                        id: 2,
+                        name: "Azure Dreams Kaftan",
+                        price: 459.00,
+                        rental_price: 45.00,
+                        main_image: null,
+                        size: "L",
+                        color: "Azure Blue",
+                        quantity: 2,
+                        type: "buy",
+                        rentalDays: 1,
+                        is_rental: false,
+                        totalPrice: 918.00,
+                        cartId: Date.now() + 1
+                    }
+                ],
+                wishlist: []
+            };
+
+            localStorage.setItem('qeftan_cart', JSON.stringify(testCartItems));
+            alert('Test cart items added!');
+            viewCart();
+        }
+
+        function goToOrderPage() {
+            window.location.href = '/orders/create';
+        }
+
+        function viewCart() {
+            const cart = localStorage.getItem('qeftan_cart');
+            const display = document.getElementById('cartDisplay');
+            if (cart) {
+                display.innerHTML = '<h3>Current Cart:</h3><pre>' + JSON.stringify(JSON.parse(cart), null, 2) + '</pre>';
+            } else {
+                display.innerHTML = '<h3>No cart found</h3>';
+            }
+        }
+
+        // Load cart on page load
+        viewCart();
+    </script>
+</body>
+</html>

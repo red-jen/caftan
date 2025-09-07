@@ -1,0 +1,30 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="caftanGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e88b3a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d9732f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="moroccanPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20,5 Q30,15 20,25 Q10,15 20,5 M20,25 Q30,35 20,45 Q10,35 20,25" stroke="#ea9a52" stroke-width="2" fill="none" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#caftanGradient)"/>
+  
+  <!-- Moroccan Pattern Overlay -->
+  <rect width="800" height="600" fill="url(#moroccanPattern)" opacity="0.2"/>
+  
+  <!-- Caftan Silhouette -->
+  <path d="M200,100 Q300,80 400,100 L420,500 Q400,520 380,500 L220,500 Q200,520 180,500 L200,100 Z" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Decorative Elements -->
+  <circle cx="150" cy="150" r="30" fill="#ffc82c" opacity="0.6"/>
+  <circle cx="650" cy="200" r="25" fill="#10b981" opacity="0.6"/>
+  <circle cx="100" cy="400" r="35" fill="#ef4444" opacity="0.5"/>
+  
+  <!-- Text -->
+  <text x="400" y="300" text-anchor="middle" font-family="serif" font-size="48" font-weight="bold" fill="white" opacity="0.8">قفطان أصيل</text>
+  <text x="400" y="350" text-anchor="middle" font-family="serif" font-size="24" fill="white" opacity="0.7">Authentic Caftan</text>
+</svg>
