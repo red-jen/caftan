@@ -104,7 +104,13 @@ class OrderController extends Controller
             $rentalEndDate = null;
 
             foreach ($validatedData['cart_items'] as $item) {
-                $totalAmount += $item['price'] * $item['quantity'];
+                // Use total_price if provided (already calculated), otherwise calculate it
+                if (isset($item['total_price']) && $item['total_price'] > 0) {
+                    $itemTotal = $item['total_price'];
+                } else {
+                    $itemTotal = $item['price'] * $item['quantity'];
+                }
+                $totalAmount += $itemTotal;
 
                 if (isset($item['type']) && $item['type'] === 'rent') {
                     $hasRentals = true;
@@ -241,18 +247,15 @@ class OrderController extends Controller
                 'items_count' => count($validatedData['cart_items'])
             ]);
 
-            // Load the order with relationships for the response
-            $orderWithItems = Order::with(['orderItems.product'])->find($order->id);
-
-            Log::info('Order loaded with relationships', [
-                'order_with_items' => $orderWithItems->toArray()
+            Log::info('Order created successfully', [
+                'order_id' => $order->id,
+                'order_number' => $order->order_number,
+                'user_id' => Auth::id()
             ]);
 
             // Redirect to order confirmation page with success message
-            return Inertia::render('Orders/Show', [
-                'order' => $orderWithItems,
-                'message' => 'Order placed successfully!'
-            ]);
+            return redirect()->route('orders.show', $order->id)
+                ->with('success', 'Order placed successfully!');
         } catch (\Exception $e) {
             DB::rollBack();
 

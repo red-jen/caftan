@@ -12,16 +12,18 @@ export default function AdminLayout({ header, children }) {
     return (
         <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
             {/* Admin Navigation */}
-            <nav className="bg-white/90 backdrop-blur-sm border-b border-amber-200 shadow-sm">
+            <nav className="bg-white/90 backdrop-blur-sm border-b border-amber-200 shadow-sm relative z-[60]">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 justify-between">
                         <div className="flex">
                             <div className="flex shrink-0 items-center">
                                 <Link href="/" className="flex items-center space-x-3">
-                                    <div className="h-9 w-9 bg-gradient-to-br from-amber-600 to-orange-600 rounded-full flex items-center justify-center">
-                                        <span className="text-white text-lg font-bold">Q</span>
-                                    </div>
-                                    <span className="text-xl font-bold text-gray-800 font-serif">QeftAN</span>
+                                    <img 
+                                        src="/storage/logo/maison.png" 
+                                        alt="Maison Ensemble Logo" 
+                                        className="h-9 w-9 object-contain"
+                                    />
+                                    <span className="text-xl font-bold text-gray-800 font-serif">Maison Ensemble</span>
                                     <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">
                                         Admin
                                     </span>
@@ -59,6 +61,14 @@ export default function AdminLayout({ header, children }) {
                                     className="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200"
                                 >
                                     Orders
+                                </NavLink>
+                                
+                                <NavLink
+                                    href={route('admin.rentals.index')}
+                                    active={route().current('admin.rentals.*')}
+                                    className="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200"
+                                >
+                                    Rentals
                                 </NavLink>
                                 
                                 <NavLink

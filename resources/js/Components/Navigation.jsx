@@ -1,112 +1,205 @@
 import { Link } from '@inertiajs/react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCart } from '@/Contexts/CartContext';
 import CartSidebar from '@/Components/CartSidebar';
 
 export default function Navigation({ auth, className = "" }) {
     const [isCartOpen, setIsCartOpen] = useState(false);
+    const [navbarBg, setNavbarBg] = useState(false);
+    const [activeSection, setActiveSection] = useState('');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { getCartItemsCount } = useCart();
     
     const navigation = [
-        { name: 'Home', href: route('home') },
-        { name: 'Collection', href: route('collection') },
-        { name: 'About', href: route('about') },
-        { name: 'Contact', href: route('contact') },
+        { name: 'Accueil', href: route('home'), section: 'hero' },
+        { name: 'Collection', href: route('collection'), section: 'collection' },
+        { name: 'Héritage', href: route('about'), section: 'heritage' },
+        { name: 'Contact', href: route('contact'), section: 'contact' },
     ];
 
+    useEffect(() => {
+        // Set active section based on current route
+        const path = window.location.pathname;
+        if (path === route('home')) setActiveSection('hero');
+        else if (path === route('collection')) setActiveSection('collection');
+        else if (path === route('about')) setActiveSection('heritage');
+        else if (path === route('contact')) setActiveSection('contact');
+        
+        // Navbar background effect on scroll
+        const handleScroll = () => {
+            const scrolled = window.scrollY;
+            setNavbarBg(scrolled > 100);
+        };
+        
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
     return (
-        <nav className={`relative z-50 flex items-center justify-between p-6 bg-white/80 backdrop-blur-lg border-b border-gray-200 ${className}`}>
-            <Link href={route('home')} className="flex items-center space-x-3 group">
-                <div className="w-12 h-12 bg-gray-900 border border-gray-300 flex items-center justify-center group-hover:bg-gray-800 transition-all duration-300">
-                    <span className="text-white text-lg font-bold font-serif">Q</span>
-                </div>
-                <div>
-                    <h1 className="text-2xl font-bold text-gray-900 font-serif tracking-wide">QeftAN</h1>
-                    <p className="text-xs text-gray-600 font-medium">Authentic Moroccan Caftans</p>
-                </div>
-            </Link>
-            
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-                {navigation.map((item) => (
-                    <Link
-                        key={item.name}
-                        href={item.href}
-                        className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-300 relative group"
-                    >
-                        {item.name}
-                        <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 transition-all duration-300 group-hover:w-full"></div>
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+            navbarBg || !className.includes('home') 
+                ? 'bg-white/95 backdrop-blur-xl shadow-2xl border-b border-amber-200' 
+                : 'bg-transparent'
+        } ${className}`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+                <div className="flex items-center justify-between">
+                    {/* Luxury Brand Logo - Mobile Optimized */}
+                    <Link href={route('home')} className="flex items-center space-x-2 sm:space-x-4 group">
+                        <div className="relative">
+                            {/* Logo Image Container */}
+                            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center transform transition-all duration-500 shadow-xl overflow-hidden">
+                                <img 
+                                    src="../storage/logo/maison.png"
+                                    alt="Maison Ensemble Logo"
+                                    className="w-8 h-8 sm:w-12 sm:h-12 object-contain"
+                                    onError={(e) => {
+                                        // Fallback if image fails to load
+                                        e.target.style.display = 'none';
+                                        e.target.parentNode.innerHTML += '<span class="text-white text-lg font-bold font-serif">Q</span>';
+                                        e.target.parentNode.className += ' bg-gradient-to-br from-amber-500 to-orange-600';
+                                    }}
+                                />
+                                <div className="absolute -bottom-1 -left-1 sm:-bottom-2 sm:-left-2 w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full opacity-70 animate-pulse delay-300"></div>
+                            </div>
+                        </div>
+                        <div className="text-left">
+                            <h1 className="text-lg sm:text-2xl lg:text-3xl font-bold text-gray-900 font-serif tracking-wider group-hover:text-amber-600 transition-colors duration-300">
+                                Maison Ensemble
+                            </h1>
+                            <p className="text-xs text-amber-600 font-medium tracking-[0.2em] uppercase hidden sm:block">Caftans de Luxe</p>
+                        </div>
                     </Link>
-                ))}
-            </div>
-            
-            <div className="flex items-center space-x-4">
-                {/* Wishlist Button */}
-                <Link
-                    href="/wishlist"
-                    className="relative p-2 text-gray-700 hover:text-gray-900 transition-colors duration-300"
-                >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                    </svg>
-                </Link>
 
-                {/* Cart Button */}
-                <button
-                    onClick={() => setIsCartOpen(true)}
-                    className="relative p-2 text-gray-700 hover:text-gray-900 transition-colors duration-300"
-                >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l-1 7H6l-1-7z" />
-                    </svg>
-                    {getCartItemsCount() > 0 && (
-                        <span className="absolute -top-1 -right-1 bg-gray-900 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
-                            {getCartItemsCount()}
-                        </span>
-                    )}
-                </button>
+                    {/* Mobile Menu Button */}
+                    <button 
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        className="lg:hidden p-2 sm:p-3 text-gray-600 hover:text-amber-600 transition-all duration-300 hover:bg-amber-50/50 rounded-full"
+                    >
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    
+                    {/* Elegant Navigation - Desktop Only */}
+                    <div className="hidden lg:flex items-center space-x-8">
+                        {navigation.map((item, index) => (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className="relative group py-2"
+                            >
+                                <span className={`text-sm font-medium tracking-wide transition-all duration-300 ${
+                                    activeSection === item.section 
+                                        ? 'text-amber-600' 
+                                        : 'text-gray-700 hover:text-amber-600'
+                                }`}>
+                                    {item.name}
+                                </span>
+                                {/* Moroccan-inspired underline */}
+                                <div className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-amber-500 to-orange-600 transition-all duration-300 ${
+                                    activeSection === item.section ? 'w-full' : 'w-0 group-hover:w-full'
+                                }`}></div>
+                                {/* Floating indicator dot */}
+                                <div className={`absolute -top-6 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-amber-500 rounded-full transition-all duration-300 ${
+                                    activeSection === item.section ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+                                }`}></div>
+                            </Link>
+                        ))}
+                    </div>
+                    
+                    {/* Action Bar - Mobile Responsive */}
+                    <div className="flex items-center space-x-2 sm:space-x-4">
+                        {/* Wishlist - Hidden on mobile */}
+                        <Link
+                            href="/wishlist"
+                            className="hidden sm:flex relative p-2 sm:p-3 text-gray-600 hover:text-amber-600 transition-all duration-300 hover:bg-amber-50 rounded-full"
+                        >
+                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                            <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                        </Link>
 
-                {auth.user ? (
-                    <div className="flex items-center space-x-4">
-                        {/* Admin indicator */}
-                        {auth.user.role === 'admin' && (
-                            <div className="bg-gradient-to-r from-red-500 to-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">
-                                👑 Admin
+                        {/* Cart - Mobile Optimized */}
+                        <button
+                            onClick={() => setIsCartOpen(true)}
+                            className="relative p-2 sm:p-3 text-gray-600 hover:text-amber-600 transition-all duration-300 hover:bg-amber-50 rounded-full"
+                        >
+                            <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l-1 7H6l-1-7z" />
+                            </svg>
+                            {getCartItemsCount() > 0 && (
+                                <span className="absolute -top-1 -right-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs rounded-full h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center font-bold shadow-lg animate-bounce">
+                                    {getCartItemsCount()}
+                                </span>
+                            )}
+                        </button>
+
+                        {/* User Section - Mobile Optimized */}
+                        {auth?.user ? (
+                            <div className="flex items-center space-x-1 sm:space-x-3">
+                                {auth.user.role === 'admin' && (
+                                    <div className="hidden sm:block bg-gradient-to-r from-amber-500 to-orange-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                                        👑 Admin
+                                    </div>
+                                )}
+                                
+                                <Link
+                                    href={route('dashboard')}
+                                    className="hidden sm:block px-2 sm:px-4 py-1 sm:py-2 text-gray-700 hover:text-amber-600 font-medium transition-colors duration-300 text-sm"
+                                >
+                                    {auth.user.role === 'admin' ? 'Panel Admin' : 'Mon Compte'}
+                                </Link>
+                                
+                                <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shadow-lg ${
+                                    auth.user.role === 'admin' 
+                                        ? 'bg-gradient-to-br from-amber-500 to-orange-600' 
+                                        : 'bg-gradient-to-br from-gray-600 to-gray-700'
+                                }`}>
+                                    <span className="text-white text-xs sm:text-sm font-semibold">
+                                        {auth.user.name.charAt(0).toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="flex items-center space-x-1 sm:space-x-3">
+                                <Link
+                                    href={route('login')}
+                                    className="px-4 py-2 text-gray-700 hover:text-amber-600 font-medium transition-colors duration-300 text-sm"
+                                >
+                                    Connexion
+                                </Link>
+                                <Link
+                                    href={route('register')}
+                                    className="px-6 py-3 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-400 hover:via-orange-400 hover:to-red-400 text-white font-medium rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl text-sm"
+                                >
+                                    Rejoindre
+                                </Link>
                             </div>
                         )}
-                        
-                        <Link
-                            href={route('dashboard')}
-                            className="px-6 py-2 text-gray-700 hover:text-gray-900 font-medium transition-colors duration-300"
-                        >
-                            {auth.user.role === 'admin' ? 'Admin Panel' : 'Dashboard'}
-                        </Link>
-                        
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                            auth.user.role === 'admin' 
-                                ? 'bg-red-600' 
-                                : 'bg-gray-900'
-                        }`}>
-                            <span className="text-white text-sm font-semibold">
-                                {auth.user.name.charAt(0).toUpperCase()}
-                            </span>
+                    </div>
+                </div>
+                
+                {/* Mobile Navigation Menu */}
+                {mobileMenuOpen && (
+                    <div className="lg:hidden mt-4 py-4 border-t border-amber-100">
+                        <div className="flex flex-col space-y-4">
+                            {navigation.map((item) => (
+                                <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    className={`px-4 py-2 rounded-lg transition-all duration-300 ${
+                                        activeSection === item.section 
+                                            ? 'bg-amber-50 text-amber-600 font-medium' 
+                                            : 'text-gray-700 hover:bg-amber-50 hover:text-amber-600'
+                                    }`}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                >
+                                    {item.name}
+                                </Link>
+                            ))}
                         </div>
                     </div>
-                ) : (
-                    <>
-                        <Link
-                            href={route('login')}
-                            className="px-6 py-2 text-gray-700 hover:text-gray-900 font-medium transition-colors duration-300"
-                        >
-                            Sign In
-                        </Link>
-                        <Link
-                            href={route('register')}
-                            className="px-6 py-2 bg-gray-900 text-white font-medium hover:bg-gray-800 transition-all duration-300"
-                        >
-                            Join Us
-                        </Link>
-                    </>
                 )}
             </div>
             

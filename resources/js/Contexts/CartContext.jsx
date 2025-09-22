@@ -40,11 +40,22 @@ const cartReducer = (state, action) => {
         case 'UPDATE_QUANTITY':
             return {
                 ...state,
-                items: state.items.map(item =>
-                    item.cartId === action.payload.cartId
-                        ? { ...item, quantity: action.payload.quantity }
-                        : item
-                )
+                items: state.items.map(item => {
+                    if (item.cartId === action.payload.cartId) {
+                        // Recalculate totalPrice when quantity changes
+                        const newQuantity = action.payload.quantity;
+                        const newTotalPrice = item.type === 'rent'
+                            ? (item.rental_price * item.rentalDays)
+                            : (item.price * newQuantity);
+                        
+                        return { 
+                            ...item, 
+                            quantity: newQuantity,
+                            totalPrice: newTotalPrice
+                        };
+                    }
+                    return item;
+                })
             };
 
         case 'CLEAR_CART':

@@ -27,7 +27,7 @@ export default function ProductShow({ auth, product, relatedProducts }) {
     };
 
     const totalPrice = purchaseType === 'buy' 
-        ? (product.price * quantity)
+        ? ((product.sale_price || product.price) * quantity)
         : (product.rental_price * rentalDays);
 
     const handleAddToCart = () => {
@@ -48,7 +48,7 @@ export default function ProductShow({ auth, product, relatedProducts }) {
     };
 
     return (
-        <MainLayout auth={auth} title={`${product.name} - QeftAN`}>
+        <MainLayout auth={auth} title={`${product.name} - Maison Ensemble`}>
             
             <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-orange-50">
                 {/* Breadcrumb */}
@@ -150,7 +150,7 @@ export default function ProductShow({ auth, product, relatedProducts }) {
                                 </div>
                                 
                                 <div className="grid gap-4">
-                                    {product.price && (
+                                    {(product.sale_price || product.price) && (
                                         <label className={`p-4 rounded-2xl border-2 cursor-pointer transition-all duration-300 ${
                                             purchaseType === 'buy' 
                                                 ? 'border-amber-500 bg-amber-50' 
@@ -170,7 +170,7 @@ export default function ProductShow({ auth, product, relatedProducts }) {
                                                     <div className="text-sm text-gray-600">Own it forever</div>
                                                 </div>
                                                 <div className="text-2xl font-bold text-amber-600">
-                                                    ${product.price}
+                                                    ${product.sale_price || product.price}
                                                 </div>
                                             </div>
                                         </label>

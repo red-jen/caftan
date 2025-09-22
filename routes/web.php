@@ -7,6 +7,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\RentalController as AdminRentalController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +34,11 @@ Route::get('/contact', function () {
 Route::get('/wishlist', function () {
     return Inertia::render('Wishlist');
 })->name('wishlist');
+
+// Cart page
+Route::get('/cart', function () {
+    return Inertia::render('Cart');
+})->name('cart');
 
 // GET Logout route
 Route::get('/logout', function () {
@@ -99,6 +105,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.update-status');
+
+    // Rental Management Routes
+    Route::resource('rentals', AdminRentalController::class);
+    Route::patch('/rentals/{rental}/status', [AdminRentalController::class, 'updateStatus'])->name('rentals.update-status');
+    Route::get('/rental-calendar', [AdminRentalController::class, 'calendar'])->name('rentals.calendar');
 });
 
 // Customer Profile Routes

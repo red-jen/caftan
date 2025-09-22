@@ -18,7 +18,7 @@ export default function AdminPanel({ auth, stats }) {
                 <div className="flex justify-between items-center">
                     <div>
                         <h1 className="text-3xl font-bold text-gray-900 font-serif">
-                            QeftAN <span className="text-amber-600">Admin Panel</span>
+                            Maison Ensemble <span className="text-amber-600">Admin Panel</span>
                         </h1>
                         <p className="text-gray-600 mt-1">
                             Manage your Moroccan Caftan Collection
@@ -41,7 +41,7 @@ export default function AdminPanel({ auth, stats }) {
                 </div>
             }
         >
-            <Head title="Admin Panel - QeftAN" />
+            <Head title="Admin Panel - Maison Ensemble" />
 
             <div className="py-8">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">

@@ -51,8 +51,25 @@ export default function MoroccanProductCard({ product, className = "" }) {
                 <h3 className="text-xl font-bold text-gray-900 mb-2 font-serif">{product.name}</h3>
                 <p className="text-gray-600 mb-4 line-clamp-2">{product.description}</p>
                 <div className="flex items-center justify-between">
-                    <div className="text-2xl font-bold royal-text">
-                        {product.price ? `$${product.price}` : 'Price on request'}
+                    <div className="space-y-1">
+                        {product.sale_price && (
+                            <div className="text-lg font-bold royal-text">
+                                Buy: ${product.sale_price}
+                            </div>
+                        )}
+                        {product.rental_price && product.is_rental && (
+                            <div className="space-y-1">
+                                <div className="text-sm text-indigo-600 font-semibold">
+                                    ${product.rental_price}/day
+                                </div>
+                                <div className="text-lg font-bold text-indigo-700">
+                                    3 days: ${(product.rental_price * 3).toFixed(2)}
+                                </div>
+                            </div>
+                        )}
+                        {!product.sale_price && !product.rental_price && (
+                            <div className="text-lg font-bold royal-text">Price on request</div>
+                        )}
                     </div>
                     <div className="flex space-x-1">
                         {[...Array(5)].map((_, i) => (
@@ -64,15 +81,28 @@ export default function MoroccanProductCard({ product, className = "" }) {
                 </div>
                 
                 {/* Quick Actions */}
-                <div className="mt-4 flex space-x-2">
-                    <button className="flex-1 bg-gradient-to-r from-caftan-500 to-moroccan-500 text-white py-2 px-4 rounded-full text-sm font-semibold hover:from-caftan-600 hover:to-moroccan-600 transition-all duration-300">
-                        Add to Cart
-                    </button>
-                    <button className="p-2 border border-caftan-300 text-caftan-600 rounded-full hover:bg-caftan-50 transition-colors duration-300">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                    </button>
+                <div className="mt-4 space-y-2">
+                    {product.is_rental ? (
+                        <div className="grid grid-cols-2 gap-2">
+                            <button className="bg-gradient-to-r from-amber-500 to-orange-500 text-white py-2 px-3 rounded-full text-sm font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300">
+                                Buy
+                            </button>
+                            <button className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white py-2 px-3 rounded-full text-sm font-semibold hover:from-indigo-600 hover:to-purple-600 transition-all duration-300">
+                                Rent
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="flex space-x-2">
+                            <button className="flex-1 bg-gradient-to-r from-caftan-500 to-moroccan-500 text-white py-2 px-4 rounded-full text-sm font-semibold hover:from-caftan-600 hover:to-moroccan-600 transition-all duration-300">
+                                Add to Cart
+                            </button>
+                            <button className="p-2 border border-caftan-300 text-caftan-600 rounded-full hover:bg-caftan-50 transition-colors duration-300">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

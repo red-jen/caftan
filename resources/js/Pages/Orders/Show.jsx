@@ -24,23 +24,6 @@ export default function OrderShow({ auth, order, message }) {
                     </div>
                 )}
 
-                {/* Debug Order Data */}
-                <div className="mb-6 p-3 bg-blue-50 rounded border border-blue-200">
-                    <h3 className="font-medium text-blue-800 mb-2">Debug Order Information</h3>
-                    <div className="text-sm">
-                        <p>Order ID: {order.id}</p>
-                        <p>Order Number: {order.order_number || 'N/A'}</p>
-                        <p>Status: {order.status}</p>
-                        <p>Total Amount: ${order.total_amount}</p>
-                        <details className="mt-2">
-                            <summary className="cursor-pointer text-blue-700 font-medium">View Raw Order Data</summary>
-                            <pre className="mt-2 p-2 bg-white rounded overflow-auto text-xs max-h-64 border border-blue-100">
-                                {JSON.stringify(order, null, 2)}
-                            </pre>
-                        </details>
-                    </div>
-                </div>
-
                 {/* Order Header */}
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
                     <div className="flex justify-between items-start">

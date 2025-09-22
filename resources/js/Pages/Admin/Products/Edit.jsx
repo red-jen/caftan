@@ -3,7 +3,7 @@ import { Head, useForm, Link } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 
 export default function Edit({ product, categories, sizes, colors, materials }) {
-    const { data, setData, post, processing, errors, reset } = useForm({
+    const { data, setData, post, processing, errors, reset, transform } = useForm({
         name: product.name || '',
         description: product.description || '',
         detailed_description: product.detailed_description || '',
@@ -85,41 +85,27 @@ export default function Edit({ product, categories, sizes, colors, materials }) 
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        const formData = new FormData();
-        
-        // Add all form fields
-        Object.keys(data).forEach(key => {
-            if (key === 'new_images') {
-                data.new_images.forEach((image, index) => {
-                    formData.append('new_images[]', image);
-                });
-            } else if (Array.isArray(data[key])) {
-                data[key].forEach((item, index) => {
-                    formData.append(`${key}[]`, item);
-                });
-            } else {
-                formData.append(key, data[key]);
-            }
-        });
-        
-        // Determine main image based on current and new images
-        const totalCurrentImages = currentImages.length;
-        if (mainImageIndex < totalCurrentImages) {
-            // Main image is from current images
-            const currentMainImage = currentImages[mainImageIndex];
-            const currentMainImageIndex = product.images?.indexOf(currentMainImage) || 0;
-            formData.append('main_image_index', currentMainImageIndex);
-        } else {
-            // Main image is from new images
-            const newImageIndex = mainImageIndex - totalCurrentImages;
-            formData.append('main_image_index', newImageIndex);
-        }
-        
-        formData.append('_method', 'PATCH');
+        // Transform the data before sending
+        transform((data) => ({
+            ...data,
+            main_image_index: mainImageIndex,
+            deleted_images: data.deleted_images,
+            _method: 'PATCH'
+        }));
         
         post(route('admin.products.update', product.id), {
-            data: formData,
             forceFormData: true,
+            preserveScroll: true,
+            onFinish: () => {
+                console.log('Request finished');
+            },
+            onSuccess: (page) => {
+                console.log('Product updated successfully!', page);
+                // The page should redirect automatically if successful
+            },
+            onError: (errors) => {
+                console.log('Update errors:', errors);
+            }
         });
     };
 

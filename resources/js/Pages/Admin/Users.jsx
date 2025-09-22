@@ -25,7 +25,7 @@ export default function AdminUsers({ auth, users }) {
     };
 
     return (
-        <MainLayout auth={auth} title="User Management - QeftAN Admin">
+        <MainLayout auth={auth} title="User Management - Maison Ensemble Admin">
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8">

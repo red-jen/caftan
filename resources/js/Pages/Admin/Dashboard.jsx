@@ -11,13 +11,13 @@ export default function AdminDashboard({ auth, stats, recent_users }) {
                             Admin <span className="text-amber-600">Dashboard</span>
                         </h1>
                         <p className="text-gray-600 mt-1">
-                            Welcome back, {auth.user.name}! Manage your QeftAN store.
+                            Welcome back, {auth.user.name}! Manage your Maison Ensemble store.
                         </p>
                     </div>
                 </div>
             }
         >
-            <Head title="Admin Dashboard - QeftAN" />
+            <Head title="Admin Dashboard - Maison Ensemble" />
             
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">

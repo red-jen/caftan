@@ -559,6 +559,146 @@
   @apply bg-gray-400;
 }
 
+/* Mobile Responsive Enhancements */
+@media (max-width: 768px) {
+  .hero-image-stack {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .mobile-padding {
+    @apply px-4 py-8;
+  }
+  
+  .mobile-text-scaling {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.2;
+  }
+  
+  .mobile-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .mobile-hero-height {
+    min-height: 80vh;
+  }
+  
+  .mobile-nav-hide {
+    @apply hidden;
+  }
+  
+  .mobile-stack {
+    @apply flex flex-col space-y-4;
+  }
+  
+  /* Touch-friendly buttons */
+  .mobile-touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Optimize images for mobile */
+  .mobile-image-optimized {
+    image-rendering: optimizeQuality;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  
+  /* Mobile animations - reduced motion for performance */
+  .mobile-reduce-motion {
+    animation-duration: 0.5s;
+    animation-iteration-count: 1;
+  }
+  
+  /* Mobile typography scaling */
+  .mobile-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+  
+  .mobile-subtitle {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+  }
+  
+  .mobile-body {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Extra small screens - phones */
+  .xs-text-scale {
+    font-size: clamp(1.25rem, 5vw, 2rem);
+  }
+  
+  .xs-padding {
+    @apply px-3 py-6;
+  }
+  
+  .xs-button-scale {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  /* Single column layout for very small screens */
+  .xs-single-column {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Compact spacing */
+  .xs-compact-spacing {
+    gap: 0.75rem;
+  }
+  
+  /* Mobile menu full height */
+  .mobile-menu-full {
+    height: calc(100vh - 80px);
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch devices - larger touch targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .no-touch-hover:hover {
+    transform: none !important;
+  }
+  
+  /* Optimize performance on touch devices */
+  .touch-optimized {
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .retina-optimized {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Mobile landscape orientation */
+@media screen and (orientation: landscape) and (max-height: 640px) {
+  .landscape-mobile-height {
+    min-height: 100vh;
+  }
+  
+  .landscape-mobile-nav {
+    @apply py-2;
+  }
+  
+  .landscape-mobile-hero {
+    @apply py-8;
+  }
+}
+
 /* Print-like effects for magazine aesthetic */
 .print-quality {
   image-rendering: -webkit-optimize-contrast;
@@ -573,4 +713,141 @@
   margin-right: 0.1em;
   margin-top: 0.1em;
   font-family: 'Playfair Display', serif;
+}
+
+/* Modern Mobile Navigation Styles */
+.mobile-nav-slide {
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-slide.open {
+  transform: translateX(0);
+}
+
+.mobile-nav-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Mobile-first responsive grid */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Semantic design flow classes */
+.section-flow {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-flow::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(251, 191, 36, 0.05));
+  pointer-events: none;
+}
+
+.section-flow::after {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to top, transparent, rgba(251, 191, 36, 0.05));
+  pointer-events: none;
+}
+
+/* Unified semantic spacing */
+.semantic-section {
+  @apply py-16 sm:py-20 lg:py-24;
+}
+
+.semantic-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.semantic-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12;
+}
+
+.semantic-text-balance {
+  text-wrap: balance;
+}
+
+/* Modern animation performance optimizations */
+.gpu-accelerated {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Auto Zoom Section Mobile Optimizations */
+.auto-zoom-mobile {
+  /* Touch-friendly interactions */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.auto-zoom-image {
+  /* Image optimization for mobile */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.auto-zoom-features {
+  /* Responsive grid with smooth transitions */
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+@media (max-width: 768px) {
+  .auto-zoom-features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .auto-zoom-features {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
 }

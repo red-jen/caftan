@@ -172,6 +172,13 @@ export default function CartSidebar({ isOpen, onClose }) {
                                                         </svg>
                                                         Place Order
                                                     </Link>
+                                                    <Link
+                                                        href={route('cart')}
+                                                        onClick={onClose}
+                                                        className="w-full flex justify-center items-center rounded-2xl border-2 border-amber-600 px-6 py-3 text-base font-medium text-amber-600 hover:bg-amber-50 transition-all duration-300"
+                                                    >
+                                                        View Cart Details
+                                                    </Link>
                                                     <div className="flex">
                                                         <Link
                                                             href="/collection"
