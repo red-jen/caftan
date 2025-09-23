@@ -14,13 +14,17 @@ export default function GuestLayout({ children }) {
                 <div className="text-center">
                     <Link href="/" className="inline-block group">
                         <div className="mx-auto h-24 w-24 bg-gradient-to-br from-amber-600 via-orange-600 to-red-600 rounded-full flex items-center justify-center shadow-2xl group-hover:shadow-3xl transition-all duration-300 group-hover:scale-105 border-4 border-white/20">
-                            <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center shadow-inner">
-                                <span className="text-white text-2xl font-bold font-serif">Q</span>
+                            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-inner">
+                                <img 
+                                    src="/storage/logo/maison.png" 
+                                    alt="Maison Ensemble Logo" 
+                                    className="w-12 h-12 object-contain"
+                                />
                             </div>
                         </div>
                     </Link>
                     <h1 className="mt-6 text-4xl font-bold text-gray-900 font-serif tracking-wide">
-                        QeftAN
+                        Maison Ensemble
                     </h1>
                     <p className="mt-3 text-sm text-gray-600 font-medium tracking-wide">
                         Authentic Moroccan Caftans

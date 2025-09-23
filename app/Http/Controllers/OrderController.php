@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Http\Requests\StoreOrderRequest;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
@@ -55,11 +56,11 @@ class OrderController extends Controller
     /**
      * Store a newly created order
      */
-    public function store(Request $request)
+    public function store(StoreOrderRequest $request)
     {
         // Add extensive logging to debug the issue
         Log::info('Order store method called', [
-            'request_data' => $request->all(),
+            'request_data' => $request->validated(),
             'user_id' => Auth::id(),
             'is_authenticated' => Auth::check()
         ]);
@@ -69,26 +70,8 @@ class OrderController extends Controller
             return redirect()->route('login')->with('error', 'Please login to place an order');
         }
 
-        // Validate the request data
-        $validatedData = $request->validate([
-            'cart_items' => 'required|array|min:1',
-            'cart_items.*.product_id' => 'required|integer',
-            'cart_items.*.quantity' => 'required|integer|min:1',
-            'cart_items.*.price' => 'required|numeric|min:0',
-            'cart_items.*.type' => 'sometimes|string|in:buy,rent',
-            'cart_items.*.rental_days' => 'sometimes|integer|min:1',
-            'cart_items.*.size' => 'sometimes|nullable|string|max:10',
-            'cart_items.*.color' => 'sometimes|nullable|string|max:50',
-            'cart_items.*.rental_price' => 'sometimes|numeric|min:0',
-            'cart_items.*.total_price' => 'sometimes|numeric|min:0',
-            'customer_name' => 'required|string|max:255',
-            'customer_email' => 'required|email|max:255',
-            'customer_phone' => 'required|string|max:20',
-            'customer_address' => 'required|string|max:1000',
-            'customer_notes' => 'nullable|string|max:1000',
-            'rental_start_date' => 'nullable|date',
-            'rental_end_date' => 'nullable|date',
-        ]);
+        // Get validated data from the request
+        $validatedData = $request->validated();
 
         Log::info('Validation passed', ['validated_data' => $validatedData]);
 

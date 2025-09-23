@@ -45,7 +45,7 @@ export default function Collection({ auth, products, categories, current_categor
     }, [products, searchTerm, sortBy]);
 
     return (
-        <MainLayout auth={auth} title="Collection - QeftAN">
+        <MainLayout auth={auth} title="Collection - Maison Ensemble">
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {/* Enhanced Header */}
                 <div className="text-center mb-16">

@@ -26,7 +26,7 @@ export default function Cart() {
     if (cart.length === 0) {
         return (
             <MainLayout>
-                <Head title="Shopping Cart - QeftAN" />
+                <Head title="Shopping Cart - Maison Ensemble" />
                 
                 <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 py-12">
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,7 +53,7 @@ export default function Cart() {
 
     return (
         <MainLayout>
-            <Head title="Shopping Cart - QeftAN" />
+            <Head title="Shopping Cart - Maison Ensemble" />
             
             <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 py-12">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

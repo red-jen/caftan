@@ -10,7 +10,7 @@ export default function Wishlist({ auth }) {
     };
 
     return (
-        <MainLayout auth={auth} title="Wishlist - QeftAN">
+        <MainLayout auth={auth} title="Wishlist - Maison Ensemble">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 {/* Header */}
                 <div className="text-center mb-12">

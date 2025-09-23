@@ -23,19 +23,21 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <GuestLayout>
-            <Head title="Sign In - QeftAN" />
+            <Head title="Sign In - Maison Ensemble" />
 
             <div className="space-y-8">
                 {/* Header Section */}
                 <div className="text-center">
                     <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl mb-4">
-                        <svg className="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                        </svg>
+                        <img 
+                            src="/storage/logo/maison.png" 
+                            alt="Maison Ensemble Logo" 
+                            className="w-10 h-10 object-contain"
+                        />
                     </div>
                     <h2 className="text-3xl font-bold text-gray-900 font-serif">Welcome Back</h2>
                     <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                        Sign in to your QeftAN account and continue your journey with authentic Moroccan caftans
+                        Sign in to your Maison Ensemble account and continue your journey with authentic Moroccan caftans
                     </p>
                 </div>
 
@@ -144,7 +146,7 @@ export default function Login({ status, canResetPassword }) {
                                         <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
                                         </svg>
-                                        Sign In to QeftAN
+                                        Sign In to Maison Ensemble
                                     </>
                                 )}
                             </div>
@@ -157,7 +159,7 @@ export default function Login({ status, canResetPassword }) {
                             <div className="w-full border-t border-gray-200"></div>
                         </div>
                         <div className="relative flex justify-center text-sm">
-                            <span className="px-4 bg-white text-gray-500 font-medium">New to QeftAN?</span>
+                            <span className="px-4 bg-white text-gray-500 font-medium">New to Maison Ensemble?</span>
                         </div>
                     </div>
 

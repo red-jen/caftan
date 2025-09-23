@@ -15,12 +15,25 @@ class Order extends Model
         'status',
         'total_amount',
         'customer_notes',
-        'admin_notes',
         'customer_info', // Make sure this is in your fillable
         'order_type',
         'rental_start_date',
         'rental_end_date',
         'security_deposit',
+    ];
+
+    /**
+     * The attributes that should be guarded from mass assignment.
+     * Admin-only fields that should not be mass assignable by regular users.
+     */
+    protected $guarded = [
+        'id',
+        'admin_notes', // Only admins should be able to set this
+        'created_at',
+        'updated_at',
+        'confirmed_at',
+        'ready_at',
+        'completed_at',
     ];
 
     protected $casts = [

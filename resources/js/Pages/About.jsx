@@ -3,7 +3,7 @@ import MainLayout from '@/Layouts/MainLayout';
 
 export default function About({ auth, company_story, artisans }) {
     return (
-        <MainLayout auth={auth} title="About Us - QeftAN">
+        <MainLayout auth={auth} title="About Us - Maison Ensemble">
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {/* Hero Section */}
                 <div className="text-center mb-20">
@@ -11,7 +11,7 @@ export default function About({ auth, company_story, artisans }) {
                         Our <span className="gold-text">Story</span>
                     </h1>
                     <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                        Born from a passion for preserving the rich heritage of Moroccan fashion, QeftAN bridges 
+                        Born from a passion for preserving the rich heritage of Moroccan fashion, Maison Ensemble bridges 
                         the gap between traditional craftsmanship and contemporary elegance.
                     </p>
                 </div>

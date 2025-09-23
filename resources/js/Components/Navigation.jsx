@@ -30,9 +30,21 @@ export default function Navigation({ auth, className = "" }) {
             const scrolled = window.scrollY;
             setNavbarBg(scrolled > 100);
         };
+
+        // Close mobile menu on escape key
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                setMobileMenuOpen(false);
+            }
+        };
         
         window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        window.addEventListener('keydown', handleKeyDown);
+        
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('keydown', handleKeyDown);
+        };
     }, []);
 
     return (
@@ -49,13 +61,13 @@ export default function Navigation({ auth, className = "" }) {
                             {/* Logo Image Container */}
                             <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center transform transition-all duration-500 shadow-xl overflow-hidden">
                                 <img 
-                                    src="../storage/logo/maison.png"
+                                    src="/storage/logo/maison.png"
                                     alt="Maison Ensemble Logo"
                                     className="w-8 h-8 sm:w-12 sm:h-12 object-contain"
                                     onError={(e) => {
                                         // Fallback if image fails to load
                                         e.target.style.display = 'none';
-                                        e.target.parentNode.innerHTML += '<span class="text-white text-lg font-bold font-serif">Q</span>';
+                                        e.target.parentNode.innerHTML += '<span class="text-white text-lg font-bold font-serif">M</span>';
                                         e.target.parentNode.className += ' bg-gradient-to-br from-amber-500 to-orange-600';
                                     }}
                                 />
@@ -73,10 +85,15 @@ export default function Navigation({ auth, className = "" }) {
                     {/* Mobile Menu Button */}
                     <button 
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="lg:hidden p-2 sm:p-3 text-gray-600 hover:text-amber-600 transition-all duration-300 hover:bg-amber-50/50 rounded-full"
+                        className="lg:hidden p-3 text-gray-600 hover:text-amber-600 transition-all duration-300 hover:bg-amber-50/80 rounded-xl shadow-md hover:shadow-lg z-50"
+                        aria-label="Menu"
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            {mobileMenuOpen ? (
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                            ) : (
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            )}
                         </svg>
                     </button>
                     
@@ -182,15 +199,15 @@ export default function Navigation({ auth, className = "" }) {
                 
                 {/* Mobile Navigation Menu */}
                 {mobileMenuOpen && (
-                    <div className="lg:hidden mt-4 py-4 border-t border-amber-100">
-                        <div className="flex flex-col space-y-4">
+                    <div className="lg:hidden absolute top-full left-0 right-0 bg-white/96 backdrop-blur-xl shadow-2xl border-b border-amber-200 z-40">
+                        <div className="px-4 py-6 space-y-2">
                             {navigation.map((item) => (
                                 <Link
                                     key={item.name}
                                     href={item.href}
-                                    className={`px-4 py-2 rounded-lg transition-all duration-300 ${
+                                    className={`block px-4 py-3 rounded-xl transition-all duration-300 text-base font-medium ${
                                         activeSection === item.section 
-                                            ? 'bg-amber-50 text-amber-600 font-medium' 
+                                            ? 'bg-gradient-to-r from-amber-500/10 to-orange-500/10 text-amber-600 border border-amber-200' 
                                             : 'text-gray-700 hover:bg-amber-50 hover:text-amber-600'
                                     }`}
                                     onClick={() => setMobileMenuOpen(false)}
@@ -198,10 +215,96 @@ export default function Navigation({ auth, className = "" }) {
                                     {item.name}
                                 </Link>
                             ))}
+                            
+                            {/* Mobile User Actions */}
+                            {auth?.user && (
+                                <div className="border-t border-amber-100 pt-4 mt-4 space-y-2">
+                                    {/* User Info */}
+                                    <div className="px-4 py-2">
+                                        <div className="flex items-center space-x-3">
+                                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-lg ${
+                                                auth.user.role === 'admin' 
+                                                    ? 'bg-gradient-to-br from-amber-500 to-orange-600' 
+                                                    : 'bg-gradient-to-br from-gray-600 to-gray-700'
+                                            }`}>
+                                                <span className="text-white text-sm font-semibold">
+                                                    {auth.user.name.charAt(0).toUpperCase()}
+                                                </span>
+                                            </div>
+                                            <div>
+                                                <p className="text-sm font-medium text-gray-900">{auth.user.name}</p>
+                                                <p className="text-xs text-gray-500">{auth.user.email}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Navigation Links */}
+                                    <Link
+                                        href="/wishlist"
+                                        className="block px-4 py-3 rounded-xl text-gray-700 hover:bg-amber-50 hover:text-amber-600 transition-all duration-300 text-base font-medium"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        ❤️ Ma Wishlist
+                                    </Link>
+                                    
+                                    <Link
+                                        href={route('dashboard')}
+                                        className="block px-4 py-3 rounded-xl text-gray-700 hover:bg-amber-50 hover:text-amber-600 transition-all duration-300 text-base font-medium"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        👤 {auth.user.role === 'admin' ? 'Panel Admin' : 'Mon Compte'}
+                                    </Link>
+
+                                    <Link
+                                        href={route('profile.edit')}
+                                        className="block px-4 py-3 rounded-xl text-gray-700 hover:bg-amber-50 hover:text-amber-600 transition-all duration-300 text-base font-medium"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        ⚙️ Mon Profil
+                                    </Link>
+
+                                    {auth.user.role === 'admin' && (
+                                        <Link
+                                            href={route('admin.panel')}
+                                            className="block px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 hover:text-red-700 transition-all duration-300 text-base font-medium"
+                                            onClick={() => setMobileMenuOpen(false)}
+                                        >
+                                            👑 Administration
+                                        </Link>
+                                    )}
+
+                                    <Link
+                                        href={route('account.orders')}
+                                        className="block px-4 py-3 rounded-xl text-gray-700 hover:bg-amber-50 hover:text-amber-600 transition-all duration-300 text-base font-medium"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        📦 Mes Commandes
+                                    </Link>
+
+                                    {/* Logout */}
+                                    <Link
+                                        href={route('logout')}
+                                        method="post"
+                                        as="button"
+                                        className="block w-full text-left px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 hover:text-red-700 transition-all duration-300 text-base font-medium border-t border-amber-100 mt-2 pt-4"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        🚪 Déconnexion
+                                    </Link>
+                                </div>
+                            )}
                         </div>
                     </div>
                 )}
             </div>
+            
+            {/* Mobile Menu Overlay */}
+            {mobileMenuOpen && (
+                <div 
+                    className="lg:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-30"
+                    onClick={() => setMobileMenuOpen(false)}
+                />
+            )}
             
             {/* Cart Sidebar */}
             <CartSidebar isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />

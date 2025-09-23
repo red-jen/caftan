@@ -3,7 +3,7 @@ import MainLayout from '@/Layouts/MainLayout';
 
 export default function Contact({ auth }) {
     return (
-        <MainLayout auth={auth} title="Contact Us - QeftAN">
+        <MainLayout auth={auth} title="Contact Us - Maison Ensemble">
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {/* Header */}
                 <div className="text-center mb-16">
@@ -104,7 +104,7 @@ export default function Contact({ auth }) {
                                     </div>
                                     <div>
                                         <h4 className="font-semibold text-gray-900">Email</h4>
-                                        <p className="text-gray-600">hello@qeftan.com</p>
+                                        <p className="text-gray-600">hello@maisonensemble.com</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center space-x-4">

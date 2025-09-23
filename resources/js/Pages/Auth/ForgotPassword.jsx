@@ -18,7 +18,7 @@ export default function ForgotPassword({ status }) {
 
     return (
         <GuestLayout>
-            <Head title="Reset Password - QeftAN" />
+            <Head title="Reset Password - Maison Ensemble" />
 
             <div className="space-y-8">
                 {/* Header Section */}

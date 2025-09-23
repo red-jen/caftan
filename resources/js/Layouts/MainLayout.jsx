@@ -46,7 +46,7 @@ export default function MainLayout({ auth = null, title, children, className = "
                                 <div className="relative">
                                     <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg">
                                         <img 
-                                            src="../storage/logo/maison.png"
+                                            src="/storage/logo/maison.png"
                                             alt="Maison Ensemble Logo"
                                             className="w-full h-full object-contain"
                                             onError={(e) => {

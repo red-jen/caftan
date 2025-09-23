@@ -37,6 +37,16 @@ class Product extends Model
         'security_deposit',
     ];
 
+    /**
+     * The attributes that should be guarded from mass assignment.
+     * These are sensitive fields that should not be mass assignable.
+     */
+    protected $guarded = [
+        'id',
+        'created_at',
+        'updated_at',
+    ];
+
     protected $casts = [
         'colors' => 'array',
         'sizes' => 'array',

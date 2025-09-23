@@ -49,7 +49,7 @@ Route::get('/logout', function () {
 })->middleware('auth')->name('logout.get');
 
 // User Dashboard - Role-based routing
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'rate.limit:user:100:1'])->group(function () {
     Route::get('/dashboard', function () {
         if (request()->user()->isAdmin()) {
             return redirect()->route('admin.panel');
@@ -68,9 +68,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('Account/Wishlist');
     })->name('account.wishlist');
 
-    // Order Routes
+    // Order Routes with additional rate limiting for order creation
     Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
-    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+    Route::post('/orders', [OrderController::class, 'store'])
+        ->middleware(['rate.limit:user:5:10']) // 5 orders per 10 minutes max
+        ->name('orders.store');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 });
@@ -81,7 +83,7 @@ Route::get('/orders/test', function () {
 })->name('orders.test');
 
 // Admin Routes
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin', 'rate.limit:user:200:1'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/panel', function () {
         $stats = [
@@ -92,12 +94,18 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ];
         return \Inertia\Inertia::render('Admin/Panel', ['stats' => $stats]);
     })->name('panel');
+    
     Route::get('/users', [AdminDashboardController::class, 'users'])->name('users');
-    Route::patch('/users/{user}/role', [AdminDashboardController::class, 'updateUserRole'])->name('users.update-role');
-    Route::delete('/users/{user}', [AdminDashboardController::class, 'deleteUser'])->name('users.delete');
+    Route::patch('/users/{user}/role', [AdminDashboardController::class, 'updateUserRole'])
+        ->middleware(['rate.limit:user:10:60']) // Limit role changes
+        ->name('users.update-role');
+    Route::delete('/users/{user}', [AdminDashboardController::class, 'deleteUser'])
+        ->middleware(['rate.limit:user:5:60']) // Limit user deletions
+        ->name('users.delete');
 
     // Product Management Routes
-    Route::resource('products', AdminProductController::class);
+    Route::resource('products', AdminProductController::class)
+        ->middleware(['secure.upload']); // Secure file uploads for product images
     Route::patch('products/{product}/toggle-featured', [AdminProductController::class, 'toggleFeatured'])->name('products.toggle-featured');
     Route::patch('products/{product}/update-status', [AdminProductController::class, 'updateStatus'])->name('products.update-status');
 

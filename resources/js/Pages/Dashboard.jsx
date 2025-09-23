@@ -7,13 +7,13 @@ export default function Dashboard() {
             header={
                 <div className="flex items-center justify-between">
                     <h2 className="text-3xl font-bold leading-tight text-gray-800 font-serif">
-                        Welcome to QeftAN
+                        Welcome to Maison Ensemble
                     </h2>
                     <p className="text-amber-600 font-medium">Your Moroccan Caftan Collection</p>
                 </div>
             }
         >
-            <Head title="Dashboard - QeftAN" />
+            <Head title="Dashboard - Maison Ensemble" />
 
             <div className="py-12">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
