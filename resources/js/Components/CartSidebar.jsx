@@ -68,7 +68,7 @@ export default function CartSidebar({ isOpen, onClose }) {
                                                             <h3 className="text-xl font-semibold text-gray-900 mb-2">Your cart is empty</h3>
                                                             <p className="text-gray-600 mb-6">Add some beautiful caftans to get started!</p>
                                                             <Link
-                                                                href="/products"
+                                                                href="/collection"
                                                                 onClick={onClose}
                                                                 className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-full font-medium hover:from-amber-700 hover:to-orange-700 transition-all duration-300"
                                                             >

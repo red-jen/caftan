@@ -25,11 +25,18 @@ export default function CreateOrder({ auth }) {
     
     // Get cart only once on component mount
     useEffect(() => {
+        // console.log('=== Cart Loading Debug ===');
+        
         // Set loading timeout
         const timer = setTimeout(() => setIsLoading(false), 300);
         
         // Method 1: Try CartContext first - use the correct property names
+        console.log('CartContext:', cartContext);
+        console.log('CartContext items:', cartContext?.items);
+        console.log('CartContext cart alias:', cartContext?.cart);
+        
         if (cartContext && cartContext.items && Array.isArray(cartContext.items) && cartContext.items.length > 0) {
+            console.log('✓ Found cart items in context:', cartContext.items);
             setCartItems([...cartContext.items]);
             
             // Set cart items in form data with all selection details
@@ -39,13 +46,15 @@ export default function CreateOrder({ auth }) {
                 price: parseFloat(item.type === 'rent' ? (item.rental_price || 0) : (item.price || 0)),
                 type: item.type || 'buy',
                 rental_days: item.rentalDays || null,
-                size: item.size || null,
-                color: item.color || null,
+                size: item.size || '',
+                color: item.color || '',
                 rental_price: item.rental_price ? parseFloat(item.rental_price) : null,
                 total_price: item.totalPrice ? parseFloat(item.totalPrice) : null
             }));
             setData('cart_items', formattedCartItems);
+            console.log('✓ Set form cart items from context:', formattedCartItems);
         } else if (cartContext && cartContext.cart && Array.isArray(cartContext.cart) && cartContext.cart.length > 0) {
+            console.log('✓ Found cart via cart alias in context:', cartContext.cart);
             setCartItems([...cartContext.cart]);
             
             // Set cart items in form data with all selection details
@@ -55,24 +64,30 @@ export default function CreateOrder({ auth }) {
                 price: parseFloat(item.type === 'rent' ? (item.rental_price || 0) : (item.price || 0)),
                 type: item.type || 'buy',
                 rental_days: item.rentalDays || null,
-                size: item.size || null,
-                color: item.color || null,
+                size: item.size || '',
+                color: item.color || '',
                 rental_price: item.rental_price ? parseFloat(item.rental_price) : null,
                 total_price: item.totalPrice ? parseFloat(item.totalPrice) : null
             }));
             setData('cart_items', formattedCartItems);
+            console.log('✓ Set form cart items from context cart alias:', formattedCartItems);
         } else {
+            console.log('✗ No valid cart in context, trying localStorage...');
+            
             // Method 2: Try localStorage directly
             try {
                 const savedCart = localStorage.getItem('qeftan_cart');
+                console.log('localStorage qeftan_cart:', savedCart);
                 
                 if (savedCart) {
                     const parsedCart = JSON.parse(savedCart);
+                    console.log('Parsed cart from localStorage:', parsedCart);
                     
                     // The localStorage stores the full state, so we need to access .items
                     const cartItems = parsedCart.items || parsedCart;
                     
                     if (Array.isArray(cartItems) && cartItems.length > 0) {
+                        console.log('✓ Found valid cart in localStorage:', cartItems);
                         setCartItems([...cartItems]);
                         
                         // Set cart items in form data with all selection details
@@ -82,16 +97,21 @@ export default function CreateOrder({ auth }) {
                             price: parseFloat(item.type === 'rent' ? (item.rental_price || 0) : (item.price || 0)),
                             type: item.type || 'buy',
                             rental_days: item.rentalDays || null,
-                            size: item.size || null,
-                            color: item.color || null,
+                            size: item.size || '',
+                            color: item.color || '',
                             rental_price: item.rental_price ? parseFloat(item.rental_price) : null,
                             total_price: item.totalPrice ? parseFloat(item.totalPrice) : null
                         }));
                         setData('cart_items', formattedCartItems);
+                        console.log('✓ Set form cart items from localStorage:', formattedCartItems);
+                    } else {
+                        console.log('✗ No valid items found in localStorage cart');
                     }
+                } else {
+                    console.log('✗ No cart data in localStorage');
                 }
             } catch (error) {
-                // Silently handle localStorage errors
+                console.error('Error loading cart from localStorage:', error);
             }
         }
         
@@ -101,12 +121,31 @@ export default function CreateOrder({ auth }) {
     // Handle form submission
     const handleSubmit = (e) => {
         e.preventDefault();
+        console.log('Submitting order with data:', data);
+        console.log('Cart items being sent:', data.cart_items);
+        
+        // Validate that we have cart items
+        if (!data.cart_items || data.cart_items.length === 0) {
+            alert('No cart items found. Please add items to cart first.');
+            return;
+        }
         
         post(route('orders.store'), {
-            onSuccess: () => {
+            onSuccess: (response) => {
+                console.log('Order created successfully:', response);
                 // Clear cart after successful order
                 if (cartContext?.clearCart) {
                     cartContext.clearCart();
+                }
+            },
+            onError: (errors) => {
+                console.error('Order creation failed:', errors);
+                console.log('Validation errors:', errors);
+                // Show errors to user
+                if (errors.general) {
+                    alert('Error: ' + errors.general);
+                } else if (Object.keys(errors).length > 0) {
+                    alert('Please check your form data: ' + Object.values(errors).join(', '));
                 }
             }
         });
@@ -183,6 +222,9 @@ export default function CreateOrder({ auth }) {
                             <h1 className="text-3xl font-bold text-gray-900">Complete Your Order</h1>
                             <p className="text-gray-600 mt-2">Review your items and provide delivery information</p>
                         </div>
+
+                        {/* Debug Information */}
+       
 
                         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                             {/* Left Side - Order Form */}
@@ -442,11 +484,15 @@ export default function CreateOrder({ auth }) {
                                             <span>Total:</span>
                                             <span className="text-amber-600">
                                                 ${cartItems.reduce((total, item) => {
-                                                    // Use totalPrice if available (already calculated), otherwise use price * quantity
-                                                    const itemTotal = item?.totalPrice 
-                                                        ? parseFloat(item.totalPrice)
-                                                        : parseFloat(item?.price || 0) * parseInt(item?.quantity || 1);
-                                                    return total + itemTotal;
+                                                    // Use totalPrice if available (already includes quantity calculation)
+                                                    // Otherwise fallback to price * quantity
+                                                    if (item?.totalPrice) {
+                                                        return total + parseFloat(item.totalPrice);
+                                                    } else {
+                                                        const price = parseFloat(item?.price || 0);
+                                                        const quantity = parseInt(item?.quantity || 1);
+                                                        return total + (price * quantity);
+                                                    }
                                                 }, 0).toFixed(2)}
                                             </span>
                                         </div>
@@ -473,11 +519,15 @@ export default function CreateOrder({ auth }) {
                                             </span>
                                         ) : (
                                             `Place Order - $${cartItems.reduce((total, item) => {
-                                                // Use totalPrice if available (already calculated), otherwise use price * quantity
-                                                const itemTotal = item?.totalPrice 
-                                                    ? parseFloat(item.totalPrice)
-                                                    : parseFloat(item?.price || 0) * parseInt(item?.quantity || 1);
-                                                return total + itemTotal;
+                                                // Use totalPrice if available (already includes quantity calculation)
+                                                // Otherwise fallback to price * quantity
+                                                if (item?.totalPrice) {
+                                                    return total + parseFloat(item.totalPrice);
+                                                } else {
+                                                    const price = parseFloat(item?.price || 0);
+                                                    const quantity = parseInt(item?.quantity || 1);
+                                                    return total + (price * quantity);
+                                                }
                                             }, 0).toFixed(2)}`
                                         )}
                                     </button>

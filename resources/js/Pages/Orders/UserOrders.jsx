@@ -52,7 +52,7 @@ export default function UserOrders({ orders }) {
                                     </p>
                                     <div className="mt-6">
                                         <Link
-                                            href={route('collection')}
+                                            href="/collection"
                                             className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-amber-600 hover:bg-amber-700"
                                         >
                                             Browse Collection

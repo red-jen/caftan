@@ -62,22 +62,6 @@ export default function AdminLayout({ header, children }) {
                                 >
                                     Orders
                                 </NavLink>
-                                
-                                <NavLink
-                                    href={route('admin.rentals.index')}
-                                    active={route().current('admin.rentals.*')}
-                                    className="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200"
-                                >
-                                    Rentals
-                                </NavLink>
-                                
-                                <NavLink
-                                    href="#"
-                                    active={false}
-                                    className="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors duration-200"
-                                >
-                                    Analytics
-                                </NavLink>
                             </div>
                         </div>
 
@@ -222,9 +206,6 @@ export default function AdminLayout({ header, children }) {
                             active={route().current('admin.orders.*')}
                         >
                             Orders
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink href="#" active={false}>
-                            Analytics
                         </ResponsiveNavLink>
                     </div>
 

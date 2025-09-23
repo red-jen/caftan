@@ -2,14 +2,14 @@ import React from 'react';
 import { Head, Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 
-export default function OrderShow({ auth, order, message }) {
+export default function OrderShow({ auth, order, message, flash }) {
     return (
         <MainLayout auth={auth}>
             <Head title={`Order #${order.id}`} />
             
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Success Message */}
-                {message && (
+                {(message || flash?.success) && (
                     <div className="mb-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
                         <div className="flex items-center">
                             <div className="flex-shrink-0">
@@ -18,11 +18,28 @@ export default function OrderShow({ auth, order, message }) {
                                 </svg>
                             </div>
                             <div className="ml-3">
-                                <p className="text-sm font-medium">{message}</p>
+                                <p className="text-sm font-medium">{message || flash?.success}</p>
                             </div>
                         </div>
                     </div>
                 )}
+
+                {/* Debug Order Data */}
+                {/* <div className="mb-6 p-3 bg-blue-50 rounded border border-blue-200">
+                    <h3 className="font-medium text-blue-800 mb-2">Debug Order Information</h3>
+                    <div className="text-sm">
+                        <p>Order ID: {order.id}</p>
+                        <p>Order Number: {order.order_number || 'N/A'}</p>
+                        <p>Status: {order.status}</p>
+                        <p>Total Amount: ${order.total_amount}</p>
+                        <details className="mt-2">
+                            <summary className="cursor-pointer text-blue-700 font-medium">View Raw Order Data</summary>
+                            <pre className="mt-2 p-2 bg-white rounded overflow-auto text-xs max-h-64 border border-blue-100">
+                                {JSON.stringify(order, null, 2)}
+                            </pre>
+                        </details>
+                    </div>
+                </div> */}
 
                 {/* Order Header */}
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
@@ -209,7 +226,7 @@ export default function OrderShow({ auth, order, message }) {
                 {/* Actions */}
                 <div className="flex space-x-4">
                     <Link
-                        href="/orders"
+                        href="/account/orders"
                         className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-md font-medium transition-colors"
                     >
                         View All Orders

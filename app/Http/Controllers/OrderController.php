@@ -72,13 +72,13 @@ class OrderController extends Controller
         // Validate the request data
         $validatedData = $request->validate([
             'cart_items' => 'required|array|min:1',
-            'cart_items.*.product_id' => 'required|exists:products,id',
+            'cart_items.*.product_id' => 'required|integer',
             'cart_items.*.quantity' => 'required|integer|min:1',
             'cart_items.*.price' => 'required|numeric|min:0',
             'cart_items.*.type' => 'sometimes|string|in:buy,rent',
             'cart_items.*.rental_days' => 'sometimes|integer|min:1',
-            'cart_items.*.size' => 'sometimes|string|max:10',
-            'cart_items.*.color' => 'sometimes|string|max:50',
+            'cart_items.*.size' => 'sometimes|nullable|string|max:10',
+            'cart_items.*.color' => 'sometimes|nullable|string|max:50',
             'cart_items.*.rental_price' => 'sometimes|numeric|min:0',
             'cart_items.*.total_price' => 'sometimes|numeric|min:0',
             'customer_name' => 'required|string|max:255',
@@ -86,8 +86,8 @@ class OrderController extends Controller
             'customer_phone' => 'required|string|max:20',
             'customer_address' => 'required|string|max:1000',
             'customer_notes' => 'nullable|string|max:1000',
-            'rental_start_date' => 'nullable|date|after_or_equal:today',
-            'rental_end_date' => 'nullable|date|after:rental_start_date',
+            'rental_start_date' => 'nullable|date',
+            'rental_end_date' => 'nullable|date',
         ]);
 
         Log::info('Validation passed', ['validated_data' => $validatedData]);
@@ -247,10 +247,13 @@ class OrderController extends Controller
                 'items_count' => count($validatedData['cart_items'])
             ]);
 
+            // Log the successful order creation
             Log::info('Order created successfully', [
                 'order_id' => $order->id,
                 'order_number' => $order->order_number,
-                'user_id' => Auth::id()
+                'user_id' => Auth::id(),
+                'total_amount' => $totalAmount,
+                'items_count' => count($validatedData['cart_items'])
             ]);
 
             // Redirect to order confirmation page with success message

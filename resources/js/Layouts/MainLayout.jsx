@@ -77,7 +77,7 @@ export default function MainLayout({ auth = null, title, children, className = "
                                     <h3 className="font-medium text-gray-900 mb-4">Navigation</h3>
                                     <div className="flex flex-col space-y-2 text-gray-600">
                                         <Link href={route('home')} className="hover:text-amber-600 transition-colors">Accueil</Link>
-                                        <Link href={route('collection')} className="hover:text-amber-600 transition-colors">Collection</Link>
+                                        <Link href="/collection" className="hover:text-amber-600 transition-colors">Collection</Link>
                                         <Link href={route('about')} className="hover:text-amber-600 transition-colors">Héritage</Link>
                                         <Link href={route('contact')} className="hover:text-amber-600 transition-colors">Contact</Link>
                                     </div>

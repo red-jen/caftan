@@ -39,10 +39,10 @@ export default function Cart() {
                             <h2 className="text-2xl font-bold text-gray-900 mb-4">Your cart is empty</h2>
                             <p className="text-gray-600 mb-8">Discover our beautiful Moroccan collection and add some items to your cart.</p>
                             <Link
-                                href={route('collection')}
+                                href="/collection"
                                 className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                             >
-                                Continue Shopping
+                                Browse Collection
                             </Link>
                         </div>
                     </div>
@@ -201,10 +201,10 @@ export default function Cart() {
                                     </button>
                                     
                                     <Link
-                                        href={route('collection')}
+                                        href="/collection"
                                         className="block w-full py-3 text-center border-2 border-amber-600 text-amber-600 font-medium rounded-lg hover:bg-amber-50 transition-colors duration-200"
                                     >
-                                        Continue Shopping
+                                        Browse Collection
                                     </Link>
                                     
                                     <button
